@@ -1,6 +1,6 @@
 # Ostracon website
 
-Product site for the Ostracon desktop app: what it does, the themes, and the Windows installer download.
+Product site for the Ostracon desktop app: what it does, a live browser demo, and the Windows and Linux installer downloads.
 
 ## Development
 
@@ -18,4 +18,4 @@ bun run build
 ## Deploy
 
 Hosted on Vercel with this folder as the project root (framework preset: Vite, output `dist`).
-The installer served by the download button lives in `public/downloads/`.
+The installers served by the download buttons live in `public/downloads/`.

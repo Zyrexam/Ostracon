@@ -6,7 +6,7 @@
     <title>Ostracon: a local-first Markdown editor and viewer</title>
     <meta
       name="description"
-      content="A desktop Markdown editor and viewer with a live, fully rendered preview. Works offline with no account, cloud or telemetry. Download the Windows installer."
+      content="A desktop Markdown editor and viewer with a live, fully rendered preview. Works offline with no account, cloud or telemetry. Download the Windows and Linux installers."
     />
     <meta name="theme-color" content="#9c3a1f" />
     <meta name="color-scheme" content="light" />
@@ -23,7 +23,7 @@
     <meta name="twitter:title" content="Ostracon: a local-first Markdown editor and viewer" />
     <meta
       name="twitter:description"
-      content="Markdown, kept on your machine. Download the Windows installer."
+      content="Markdown, kept on your machine. Download the Windows and Linux installers."
     />
   </head>
   <body>
@@ -72,9 +72,9 @@
           <a href="#shortcuts">Shortcuts</a>
           <a href="#download">Download</a>
         </nav>
-        <a class="btn btn-small head-cta" href="/downloads/Ostracon_1.0.0_x64-setup.exe" download>
+        <a class="btn btn-small head-cta" href="#download">
           <svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg>
-          Download for Windows
+          Download
         </a>
       </div>
     </header>
@@ -289,7 +289,7 @@
             </div>
             <figcaption id="demo-caption" class="demo-cap">
               <span class="cap-mark">Interactive preview</span>
-              <span>The document is illustrative. This is a browser recreation of the editor; the Windows installer is the real app.</span>
+              <span>The document is illustrative. This is a browser recreation of the editor; the Windows and Linux installers are the real app.</span>
             </figcaption>
           </figure>
         </div>
@@ -602,32 +602,68 @@
       </div>
 
       <section class="section download" id="download" aria-labelledby="download-title">
-        <div class="wrap download-grid">
-          <div class="download-copy">
+        <div class="wrap">
+          <div class="download-head">
             <h2 id="download-title">Take it to your desk.</h2>
-            <p class="lead">The Windows build is ready. One installer, one version, no account.</p>
-            <p class="platform-note">
-              <strong>macOS and Linux installers are not published yet.</strong> There are no download links
-              for them on this page.
-            </p>
+            <p class="lead">One version, three platforms. No account, no cloud, no telemetry.</p>
           </div>
 
-          <div class="label-plate" role="group" aria-labelledby="plate-title">
-            <div class="plate-head">
-              <img src="/icon.svg" alt="" width="44" height="44" />
-              <div>
-                <h3 id="plate-title" class="plate-name">Ostracon 1.0.0</h3>
-                <p class="plate-kind">Windows installer, x64</p>
+          <div class="download-plates">
+            <article class="label-plate" aria-labelledby="plate-windows">
+              <div class="plate-head">
+                <img src="/icon.svg" alt="" width="44" height="44" />
+                <div>
+                  <h3 id="plate-windows" class="plate-name">Ostracon 1.0.0</h3>
+                  <p class="plate-kind">Windows, x64</p>
+                </div>
               </div>
-            </div>
-            <dl class="plate-specs">
-              <div><dt>file</dt><dd>Ostracon_1.0.0_x64-setup.exe</dd></div>
-              <div><dt>size</dt><dd>6,242,178 bytes (6.0 MB)</dd></div>
-            </dl>
-            <a class="btn btn-large" href="/downloads/Ostracon_1.0.0_x64-setup.exe" download>
-              <svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg>
-              Download for Windows
-            </a>
+              <dl class="plate-specs">
+                <div><dt>file</dt><dd>Ostracon_1.0.0_x64-setup.exe</dd></div>
+                <div><dt>size</dt><dd>6,246,887 bytes (6.0 MB)</dd></div>
+              </dl>
+              <a class="btn btn-large" href="/downloads/Ostracon_1.0.0_x64-setup.exe" download>
+                <svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg>
+                Download for Windows
+              </a>
+            </article>
+
+            <article class="label-plate" aria-labelledby="plate-linux">
+              <div class="plate-head">
+                <img src="/icon.svg" alt="" width="44" height="44" />
+                <div>
+                  <h3 id="plate-linux" class="plate-name">Ostracon 1.0.0</h3>
+                  <p class="plate-kind">Linux, x64</p>
+                </div>
+              </div>
+              <dl class="plate-specs">
+                <div><dt>file</dt><dd>Ostracon_1.0.0_amd64.<wbr>deb</dd></div>
+                <div><dt>size</dt><dd>7,351,920 bytes (7.0 MB)</dd></div>
+              </dl>
+              <a class="btn btn-large" href="/downloads/Ostracon_1.0.0_amd64.deb" download>
+                <svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg>
+                Download .deb
+              </a>
+              <p class="plate-alt">
+                Other distributions: <a href="/downloads/Ostracon_1.0.0_amd64.AppImage" download>get the .AppImage</a>
+                (85,723,640 bytes, 81.8&nbsp;MB).
+              </p>
+            </article>
+
+            <article class="label-plate is-unpublished" aria-labelledby="plate-macos">
+              <div class="plate-head">
+                <img src="/icon.svg" alt="" width="44" height="44" />
+                <div>
+                  <h3 id="plate-macos" class="plate-name">Ostracon 1.0.0</h3>
+                  <p class="plate-kind">macOS</p>
+                </div>
+              </div>
+              <dl class="plate-specs">
+                <div><dt>status</dt><dd>Not published yet</dd></div>
+              </dl>
+              <p class="plate-alt">
+                No macOS installer is published yet, so there is no download link for it here.
+              </p>
+            </article>
           </div>
         </div>
       </section>

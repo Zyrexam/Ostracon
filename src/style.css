@@ -16,6 +16,7 @@
   --ink-soft: #4a4036;
   --umber: #2c2219;
   --oxide: #9c3a1f;
+  --oxide-deep: #7f2d16;
   --ochre: #d7a13c;
   --ochre-light: #e5b658;
   --chalk: #e9e3d5;
@@ -1779,47 +1780,40 @@ kbd {
   --focus: var(--bone);
 }
 
-.download-grid {
+.download-head {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(36px, 6vw, 88px);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(16px, 6vw, 88px);
+  align-items: end;
+  margin-bottom: clamp(32px, 4vw, 52px);
 }
 
 .download h2 {
   max-width: 11ch;
-  margin-bottom: clamp(20px, 2.4vw, 28px);
+  margin: 0;
   color: var(--bone);
   font-size: clamp(2.5rem, 5.4vw, 4.6rem);
 }
 
 .download .lead {
   max-width: 34ch;
-  margin-bottom: clamp(24px, 3vw, 36px);
-  color: var(--on-oxide);
-}
-
-.platform-note {
-  max-width: 40ch;
   margin: 0;
-  padding-top: 16px;
-  border-top: 1px solid var(--rule-bone);
   color: var(--on-oxide);
-  font-size: 0.98rem;
-  line-height: 1.58;
 }
 
-.platform-note strong {
-  color: var(--bone);
-  font-weight: 700;
+.download-plates {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  align-items: stretch;
 }
 
 .label-plate {
   --focus: var(--ink);
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  max-width: 580px;
-  justify-self: end;
-  padding: clamp(20px, 2.8vw, 34px);
+  padding: clamp(20px, 2.2vw, 30px);
   background: var(--bone);
   color: var(--ink);
   border: 1.5px solid var(--ink);
@@ -1858,7 +1852,7 @@ kbd {
 }
 
 .plate-specs {
-  margin: 0;
+  margin: 0 0 18px;
 }
 
 .plate-specs div {
@@ -1889,11 +1883,56 @@ kbd {
 
 .label-plate .btn {
   width: 100%;
-  margin-top: 18px;
+  margin-top: auto;
 }
 
 .label-plate .btn:focus-visible {
   outline-color: var(--ink);
+}
+
+.plate-alt {
+  margin: 14px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.plate-alt a {
+  color: var(--oxide-deep);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.plate-alt a:hover {
+  color: var(--ink);
+}
+
+.label-plate.is-unpublished {
+  background: transparent;
+  color: var(--bone);
+  border: 1.5px dashed var(--rule-bone);
+}
+
+.label-plate.is-unpublished .plate-head {
+  border-bottom-color: var(--rule-bone);
+}
+
+.label-plate.is-unpublished .plate-name {
+  color: var(--bone);
+}
+
+.label-plate.is-unpublished .plate-kind,
+.label-plate.is-unpublished .plate-specs dt,
+.label-plate.is-unpublished .plate-alt {
+  color: var(--on-oxide);
+}
+
+.label-plate.is-unpublished .plate-specs div {
+  border-bottom-color: var(--rule-bone);
+}
+
+.label-plate.is-unpublished .plate-specs dd {
+  color: var(--bone);
 }
 
 /* ---------- footer ---------- */
@@ -2136,8 +2175,12 @@ kbd {
   .section-head,
   .local-top,
   .keys-grid,
-  .download-grid {
+  .download-head {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .download-head {
+    align-items: start;
   }
 
   .section-head {
@@ -2161,8 +2204,8 @@ kbd {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .label-plate {
-    justify-self: start;
+  .download-plates {
+    grid-template-columns: minmax(0, 1fr);
     max-width: 620px;
   }
 
