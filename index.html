@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,12 +8,23 @@
       name="description"
       content="Ostracon is a fast, local-first Markdown editor and viewer for the desktop: live preview, workspace sidebar, math and diagrams. No account, no cloud."
     />
-    <meta property="og:title" content="Ostracon - the local-first Markdown editor" />
+    <meta property="og:title" content="Ostracon" />
     <meta
       property="og:description"
       content="A desktop Markdown editor and viewer with live preview, workspace, math and diagrams. Everything runs offline."
     />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <script>
+      // Apply the saved theme before first paint to avoid a flash.
+      try {
+        const saved = localStorage.getItem("ostracon-theme");
+        if (saved === "ocean" || saved === "dark" || saved === "light") {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch {
+        /* storage unavailable */
+      }
+    </script>
   </head>
 
   <body>
@@ -27,6 +38,11 @@
         <a href="#themes">Themes</a>
         <a href="#download">Download</a>
       </nav>
+      <div class="theme-switch" role="group" aria-label="Site theme">
+        <button class="theme-dot theme-dot-light" data-set-theme="light" aria-label="Light theme" aria-pressed="true"></button>
+        <button class="theme-dot theme-dot-ocean" data-set-theme="ocean" aria-label="Ocean theme" aria-pressed="false"></button>
+        <button class="theme-dot theme-dot-dark" data-set-theme="dark" aria-label="Dark theme" aria-pressed="false"></button>
+      </div>
     </header>
 
     <main>
@@ -49,6 +65,35 @@
           <span class="hero-layer hero-layer-2"></span>
           <img class="hero-icon" src="/icon.svg" alt="" />
         </div>
+
+        <div class="demo-card">
+          <div class="demo-head">
+            <span class="demo-title">A live shard</span>
+            <span class="demo-hint">Edit the Markdown - the preview follows.</span>
+          </div>
+          <div class="demo-panes">
+            <div class="demo-pane demo-source">
+              <label class="demo-label" for="demo-input">Markdown</label>
+              <textarea id="demo-input" spellcheck="false"># Field notes
+
+- [x] sharpened the chisel
+- [ ] fired the kiln
+
+| shard | weight |
+| ----- | ------ |
+| A-12  | 48 g   |
+
+> The past is written on
+> whatever holds still.
+
+Try **editing** this.</textarea>
+            </div>
+            <div class="demo-pane demo-preview">
+              <span class="demo-label">Preview</span>
+              <div class="demo-rendered" id="demo-output"></div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <div class="strata" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -58,45 +103,6 @@
           <h2>Everything a Markdown file needs.</h2>
           <p>One window for the source, the rendered page, and the files around them.</p>
         </header>
-
-        <div class="demo">
-          <div class="demo-pane demo-source">
-            <div class="demo-label">Source</div>
-            <pre><code># Field notes
-
-- [x] sharpened the chisel
-- [ ] fired the kiln
-
-| shard | weight |
-| ----- | ------ |
-| A-12  | 48 g   |
-
-&gt; The past is written on
-&gt; whatever holds still.
-
-$$\int_0^1 x^2\,dx = \frac{1}{3}$$</code></pre>
-          </div>
-          <div class="demo-pane demo-preview">
-            <div class="demo-label">Preview</div>
-            <div class="demo-rendered">
-              <h3>Field notes</h3>
-              <ul class="tasks">
-                <li class="done"><input type="checkbox" checked disabled /> sharpened the chisel</li>
-                <li><input type="checkbox" disabled /> fired the kiln</li>
-              </ul>
-              <table>
-                <thead>
-                  <tr><th>shard</th><th>weight</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>A-12</td><td>48 g</td></tr>
-                </tbody>
-              </table>
-              <blockquote>The past is written on whatever holds still.</blockquote>
-              <div class="demo-math">∫₀¹ x² dx = ⅓</div>
-            </div>
-          </div>
-        </div>
 
         <div class="features">
           <article class="feature">
@@ -126,10 +132,22 @@ $$\int_0^1 x^2\,dx = \frac{1}{3}$$</code></pre>
         </div>
       </section>
 
+      <section class="shortcuts" aria-label="Keyboard shortcuts">
+        <ul class="key-list">
+          <li><kbd>Ctrl</kbd><kbd>O</kbd><span>Open</span></li>
+          <li><kbd>Ctrl</kbd><kbd>S</kbd><span>Save</span></li>
+          <li><kbd>Ctrl</kbd><kbd>P</kbd><span>Quick open</span></li>
+          <li><kbd>Ctrl</kbd><kbd>F</kbd><span>Find</span></li>
+          <li><kbd>Ctrl</kbd><kbd>H</kbd><span>Replace</span></li>
+          <li><kbd>Ctrl</kbd><kbd>T</kbd><span>New tab</span></li>
+          <li><kbd>Ctrl</kbd><kbd>W</kbd><span>Close tab</span></li>
+        </ul>
+      </section>
+
       <section class="section" id="themes">
         <header class="section-head">
           <h2>Three ways to sit with it.</h2>
-          <p>Light for the day, Ocean for the night, Dark when you want the color out of the way.</p>
+          <p>Light for the day, Ocean for the night, Dark when you want the color out of the way. The switcher up top wears them too.</p>
         </header>
         <div class="themes">
           <article class="theme theme-light">
@@ -160,9 +178,27 @@ $$\int_0^1 x^2\,dx = \frac{1}{3}$$</code></pre>
         <div class="download-inner">
           <img src="/icon.svg" width="56" height="56" alt="" />
           <h2>Keep a copy.</h2>
-          <p>Ostracon 1.0.0 for Windows. A 6 MB installer with no account and no background service.</p>
-          <a class="button button-download" href="/downloads/Ostracon_1.0.0_x64-setup.exe" download>Download the installer</a>
-          <p class="download-meta">Windows 10 and 11 · 64-bit · macOS and Linux build from source</p>
+          <p>Ostracon 1.0.0. No account, no background service - pick your platform.</p>
+
+          <div class="platforms">
+            <article class="platform">
+              <h3>Windows</h3>
+              <p class="platform-file">.exe installer · 6 MB</p>
+              <a class="button button-download" href="/downloads/Ostracon_1.0.0_x64-setup.exe" download>Download</a>
+            </article>
+            <article class="platform">
+              <h3>macOS</h3>
+              <p class="platform-file">.dmg · Apple silicon &amp; Intel</p>
+              <button class="button button-download" disabled>Coming soon</button>
+            </article>
+            <article class="platform">
+              <h3>Linux</h3>
+              <p class="platform-file">.AppImage · .deb</p>
+              <button class="button button-download" disabled>Coming soon</button>
+            </article>
+          </div>
+
+          <p class="download-meta">Windows 10 and 11 · 64-bit · macOS and Linux builds aren't published yet - they build from source.</p>
         </div>
       </section>
     </main>
