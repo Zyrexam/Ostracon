@@ -2,6 +2,8 @@
 
 Product site for the Ostracon desktop app: what it does, a live browser demo, and the Windows and Linux installer downloads.
 
+Live at [ostracon-two.vercel.app](https://ostracon-two.vercel.app/).
+
 ## Development
 
 ```bash
